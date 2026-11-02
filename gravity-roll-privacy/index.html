@@ -66,7 +66,7 @@
 <main>
   <header>
     <h1>Gravity Roll Privacy Policy</h1>
-    <p class="meta"><strong>Effective date:</strong> October 27, 2026</p>
+    <p class="meta"><strong>Effective date:</strong> November 1, 2026</p>
   </header>
 
   <p>This policy explains what information the mobile game <strong>Gravity Roll</strong> (the
@@ -80,9 +80,13 @@
     <ul>
       <li>You don't need an account to play, and the Game never asks for your name, email, phone
         number, contacts, photos or precise location. Each install gets a random <strong>player
-        ID</strong> instead (see Firebase Authentication below).</li>
-      <li>Your progress (levels, stars, daily streak, settings) is stored <strong>on your device
-        only</strong>.</li>
+        ID</strong> instead (see Firebase Authentication below). You can <strong>choose</strong> to
+        sign in with Google or Apple to keep your progress on any device.</li>
+      <li>Your progress (levels, stars, daily streak) is saved on your device and <strong>backed up
+        online</strong> under your player ID, so it comes back after a reinstall or on another
+        device. Settings stay on your device.</li>
+      <li>You can <strong>delete your account</strong> and all your progress at any time in the
+        Game: <em>Settings → Account → Delete account</em>.</li>
       <li>The Game uses Google services to measure how the Game is played (<strong>Firebase
         Analytics</strong>), to report crashes (<strong>Firebase Crashlytics</strong>), and to show
         rewarded ads (<strong>Google AdMob</strong>). These services collect device identifiers and
@@ -96,17 +100,37 @@
   <h2>Information stored on your device</h2>
   <p>The Game saves your level progress, stars, best scores, attempts, daily challenge results and
   streak, and your settings (sound, language, reminders) in the app's local storage on your
-  device. This data is never sent to me. Uninstalling the Game, or clearing its storage, deletes
-  it.</p>
+  device. Your best result per level, your daily challenge results and the free star retries
+  you've used are also backed up online (see Cloud Firestore below); the rest never leaves your
+  device. Uninstalling the Game, or clearing its storage, deletes what's on the device.</p>
 
   <h2>Information collected by third-party services</h2>
 
   <h3>Firebase Authentication (Google)</h3>
   <p>When the Game first starts, it signs in to Firebase Authentication anonymously. This creates a
   random player ID that is not linked to your name, email or any other account. Google stores the
-  ID with the dates it was created and last used. The Game attaches this ID to analytics and crash
-  reports so they can be grouped per player, and may use it in the future to save your progress
-  online.</p>
+  ID with the dates it was created and last used. The Game saves your online progress under this
+  ID, and attaches it to analytics and crash reports so they can be grouped per player.</p>
+  <ul>
+    <li><strong>Google Play Games (Android) and Game Center (iOS):</strong> if you're signed in to
+      your device's games service, the Game links it to your player ID automatically, so a
+      reinstall or a new device finds your progress. Firebase stores the games service's player
+      identifier, and may store the display name and picture it shares.</li>
+    <li><strong>Google or Apple:</strong> if you choose to sign in with Google or Apple in the
+      Game's settings, Firebase stores the identifier that service gives the Game, and the email
+      address and name it shares (with Apple, you can choose to share a private relay address
+      instead of your email). They are used only to sign you in to your progress; the Game doesn't
+      show them, and I don't contact you with them.</li>
+  </ul>
+  <p>If you sign in on a device that already had its own player ID, the progress on that device is
+  combined with your account, keeping the better result for each level, and the device's own
+  online copy is deleted.</p>
+
+  <h3>Cloud Firestore (Google)</h3>
+  <p>Your online progress (best time and stars per level, daily challenge results, and which free
+  star retries you've used) is stored in Cloud Firestore, in Google data centers in the European
+  Union, under your player ID. Only your signed-in player ID can read or change it; I can see it in
+  the Firebase console to fix problems. It contains no name, email or device identifiers.</p>
 
   <h3>Firebase Analytics (Google)</h3>
   <p>I use Firebase Analytics to see how players progress through the Game, where they get stuck,
@@ -168,7 +192,7 @@
   <h2>How information is used</h2>
   <p>Information is used only to:</p>
   <ul>
-    <li>run the Game and keep your progress on your device,</li>
+    <li>run the Game, keep your progress on your device and online, and sign you in to it,</li>
     <li>understand how the Game is played and improve its levels, difficulty and features,</li>
     <li>find and fix crashes and bugs, and</li>
     <li>show rewarded ads that keep the Game free, and measure how they perform.</li>
@@ -178,6 +202,8 @@
   <p>If you are in the European Economic Area, the United Kingdom or Switzerland, your information
   is processed on these legal bases:</p>
   <ul>
+    <li><strong>Performance of a contract</strong>, to provide the Game you asked for: saving your
+      progress online and signing you in with the services you choose.</li>
     <li><strong>Legitimate interests</strong> in measuring and improving the Game (analytics) and
       keeping it stable (crash reports).</li>
     <li><strong>Consent</strong>, where the law requires it, for storing or accessing information
@@ -197,7 +223,8 @@
     <li>Analytics data linked to an app instance or advertising ID is kept for no more than 14
       months, after which only aggregated reports remain.</li>
     <li>Crash reports are kept for 90 days.</li>
-    <li>Your player ID is kept by Firebase Authentication until you ask me to delete it.</li>
+    <li>Your player ID, the sign-ins linked to it and your online progress are kept until you
+      delete your account in the Game or ask me to.</li>
     <li>AdMob data is kept according to Google's policies linked above.</li>
   </ul>
 
@@ -208,20 +235,29 @@
       Privacy &amp; Security → Tracking</em> to allow or stop tracking for the Game at any time.</li>
     <li><strong>Notifications:</strong> turn reminders off in the Game's settings or in your device
       settings.</li>
-    <li><strong>Start fresh:</strong> uninstalling the Game deletes your local progress and resets
-      the app instance ID used by Firebase Analytics. Reinstalling gives you a new player ID.</li>
+    <li><strong>Delete your account:</strong> <em>Settings → Account → Delete account</em> deletes
+      your online progress and your player ID with every sign-in linked to it, clears your progress
+      on the device, and revokes the Game's access to your Apple ID if you signed in with Apple. It
+      also resets the app instance ID used by Firebase Analytics. The Game then starts over with a
+      new player ID. Analytics and crash data already collected are no longer linked to you and
+      are deleted on the schedule above.</li>
+    <li><strong>Uninstalling</strong> deletes the progress on your device and resets the app
+      instance ID used by Firebase Analytics; your online progress stays until you delete your
+      account.</li>
     <li><strong>Requests:</strong> depending on where you live, you may have the right to access,
       correct, delete, object to or restrict the processing of your personal information, to data
-      portability, and to withdraw consent. Because the Game has no accounts, I can't identify you
-      from your name or email, so please include your device type and describe your request.
+      portability, and to withdraw consent. Most of these you can do yourself by deleting your account
+      in the Game. Otherwise, include the Google or Apple account you signed in with, if any, or
+      your device type, so I can find your data, and describe your request.
       Email <a href="mailto:hassanmsaid5@gmail.com">hassanmsaid5@gmail.com</a> and I will reply
       within 30 days. You may also complain to your local data protection authority.</li>
   </ul>
 
   <h3>California residents</h3>
   <p>Under the California Consumer Privacy Act (as amended by the CPRA), the categories of personal
-  information collected in the last 12 months are: identifiers (player ID, app instance ID, advertising ID, IP
-  address), internet or other electronic activity (gameplay and ad interactions), and approximate
+  information collected in the last 12 months are: identifiers (player ID, games service player
+  identifier, app instance ID, advertising ID, IP address, and the email address and name shared
+  by Google or Apple if you sign in with them), internet or other electronic activity (gameplay and ad interactions), and approximate
   geolocation (country or region). They come from your device, for the purposes described above. I
   do not sell personal information for money. Letting Google use the advertising ID to personalize
   ads may count as "sharing" for cross-context behavioral advertising under California law. You can
@@ -246,7 +282,7 @@
   Commission's Standard Contractual Clauses.</p>
 
   <h2>Changes to this policy</h2>
-  <p>If this policy changes, for example when new features such as cloud saves or in-app purchases
+  <p>If this policy changes, for example when new features such as in-app purchases
   are added, the updated version will be posted on this page with a new effective date. For
   significant changes, I will also give notice in the Game.</p>
 
